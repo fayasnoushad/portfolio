@@ -1,0 +1,110 @@
+"use client";
+
+import Image from "next/image";
+import React from "react";
+
+import { AnimatedSection } from "@/components/common/animated-section";
+import { Icons } from "@/components/common/icons";
+import { EducationInterface } from "@/config/education";
+
+// Helper function to extract year from date
+const getYearFromDate = (date: Date): string => {
+  return new Date(date).getFullYear().toString();
+};
+
+// Helper function to get duration text
+const getDurationText = (
+  startDate: Date,
+  endDate: Date | "Present"
+): string => {
+  const startYear = getYearFromDate(startDate);
+  const endYear =
+    typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
+  return `${startYear} - ${endYear}`;
+};
+
+interface TimelineProps {
+  educations: EducationInterface[];
+}
+
+const Timeline: React.FC<TimelineProps> = ({ educations }) => {
+  // Sort education entries by date (most recent first)
+  const sortedEducations = [...educations].sort((a, b) => {
+    const dateA = a.endDate === "Present" ? new Date() : a.endDate;
+    const dateB = b.endDate === "Present" ? new Date() : b.endDate;
+    return dateB.getTime() - dateA.getTime();
+  });
+
+  return (
+    <div className="space-y-4">
+      {sortedEducations.map((education, index) => (
+        <AnimatedSection
+          key={education.id}
+          delay={0.1 * (index + 1)}
+          direction="up"
+        >
+          <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div className="flex items-start gap-4 flex-1 min-w-0">
+                {education.logo && (
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
+                    <Image
+                      src={education.logo}
+                      alt={education.school}
+                      width={64}
+                      height={64}
+                      className="w-full h-full object-contain p-2"
+                    />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                      {education.course}
+                    </h3>
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
+                      {getDurationText(education.startDate, education.endDate)}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-sm font-medium text-muted-foreground">
+                      {education.school}
+                    </span>
+                    {education.schoolUrl && (
+                      <a
+                        href={education.schoolUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <Icons.externalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                  {/* <p className="text-sm text-muted-foreground mb-2">
+                    {education.location}
+                  </p> */}
+                  <p className="text-sm text-muted-foreground line-clamp-2">
+                    {education.description[0]}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 sm:mt-4 flex flex-wrap gap-1">
+              {education.skills.map((skill, index) => (
+                <span
+                  key={index}
+                  className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-muted text-muted-foreground"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+      ))}
+    </div>
+  );
+};
+
+export default Timeline;
