@@ -24,7 +24,8 @@ interface RootLayoutProps {
 }
 
 export const metadata = {
-  title: "Portfolio",
+  title: "Fayas - Portfolio",
+  description: "Personal portfolio of Fayas",
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {

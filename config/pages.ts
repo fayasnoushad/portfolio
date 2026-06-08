@@ -17,7 +17,7 @@ export const pagesConfig: PagesConfig = {
     title: "Home",
     description: "Welcome to my portfolio website.",
     metadata: {
-      title: "Home",
+      title: "Fayas - Home",
       description: "Fayas's portfolio website.",
     },
   },
@@ -25,7 +25,7 @@ export const pagesConfig: PagesConfig = {
     title: "Skills",
     description: "Key skills that define my professional identity.",
     metadata: {
-      title: "Skills",
+      title: "Fayas - Skills",
       description: "Fayas's key skills that define his professional identity.",
     },
   },
@@ -33,7 +33,7 @@ export const pagesConfig: PagesConfig = {
     title: "Projects",
     description: "Showcasing impactful projects and technical achievements.",
     metadata: {
-      title: "Projects",
+      title: "Fayas - Projects",
       description: "Fayas's projects in building web applications.",
     },
   },
@@ -41,7 +41,7 @@ export const pagesConfig: PagesConfig = {
     title: "Contact",
     description: "Let's connect and explore collaborations.",
     metadata: {
-      title: "Contact",
+      title: "Fayas - Contact",
       description: "Contact Fayas.",
     },
   },
@@ -49,7 +49,7 @@ export const pagesConfig: PagesConfig = {
     title: "Resume",
     description: "Fayas's resume.",
     metadata: {
-      title: "Resume",
+      title: "Fayas - Resume",
       description: "Fayas's resume.",
     },
   },
@@ -57,7 +57,7 @@ export const pagesConfig: PagesConfig = {
     title: "Education",
     description: "Academic background, certifications, and learning journey.",
     metadata: {
-      title: "Education",
+      title: "Fayas - Education",
       description: "Fayas's academic background and education timeline.",
     },
   },
